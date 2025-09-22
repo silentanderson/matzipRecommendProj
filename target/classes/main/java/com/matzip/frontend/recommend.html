@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>가성비맛집출력</title>
+    <style></style>
+</head>
+<body>
+<div id="app">
+    <h1>최적의 맛집 추천받기</h1>
+    <p>각 항목의 중요도를 조절하여 최적의 맛집을 찾아보세요.</p>
+
+    <!-- 파라미터 입력하기 -->
+    <!-- 1. 맛 평가 -->
+    <div class="slider-group">
+        <label>맛 (Taste): {{ weights.taste }}</label>
+        <input type="range" min="1" max="5" v-model.number="weights.taste" class="form-range">
+    </div>
+
+    <!-- 2. 가격 평가 -->
+    <div class="slider-group">
+        <label>가격 (Cost): {{ weights.cost }}</label>
+        <input type="range" min="1" max="5" v-model.number="weights.cost" class="form-range">
+    </div>
+
+    <!-- 3. 양 평가 -->
+    <div class="slider-group">
+        <label>양 (Amount): {{ weights.amount }}</label>
+        <input type="range" min="1" max="5" v-model.number="weights.amount" class="form-range">
+    </div>
+
+    <!-- 4. 거리 평가 -->
+    <div class="slider-group">
+        <label>거리 (Distance): {{ weights.distance }}</label>
+        <input type="range" min="1" max="5" v-model.number="weights.distance" class="form-range">
+    </div>
+
+    <!-- 추천 버튼 누르기 -->
+    <div>
+        <button @click="getRecommendation">추천받기!</button>
+    </div>
+
+    <!-- 추천맛집 결과 표시 -->
+    <div v-if="recommended" class="result">
+        <h2>추천 맛집:</h2>
+        <h3>{{ recommended.name }}</h3>
+        <p>
+            맛 : {{ recommended.tasteScore }} | 가격 : {{ recommended.costScore }} | 양 : {{recommended.amountScore}} | 거리 : {{ recommended.distance }}m
+        </p>
+    </div>
+    <p v-if="message">{{ message }}</p>
+</div>
+<!-- Script reference -->
+<script src="https://cdn.jsdelivr.net/npm/vue@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<script src="js/apiClient.js"></script>
+<script src="js/recommend.js"></script>
+
+</body>
+</html>
