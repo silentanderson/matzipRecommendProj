@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>가성비맛집입력</title>
+    <style></style>
+</head>
+<body>
+<div id="app">
+    <h1>가성비 맛집 등록</h1>
+    <div class="form-container">
+        <div class="form-group">
+            <label>가게 이름:</label>
+            <input type="text" v-model="restaurantName">
+        </div>
+
+        <!-- Dropdown menu for 맛 점수 -->
+        <div class="form-group">
+            <label>맛 점수:</label>
+            <select v-model="tasteScore">
+                <option>1</option>
+                <option>2</option>
+                <option>3</option>
+                <option>4</option>
+                <option>5</option>
+            </select>
+        </div>
+
+        <!-- Dropdown menu for 가격 점수 -->
+        <div class="form-group">
+            <label>가격 점수:</label>
+            <select v-model="costScore">
+                <option>1</option>
+                <option>2</option>
+                <option>3</option>
+                <option>4</option>
+                <option>5</option>
+            </select>
+        </div>
+
+        <!-- Dropdown menu for 양 점수 -->
+        <div class="form-group">
+            <label>양 점수:</label>
+            <select v-model="amountScore">
+                <option>1</option>
+                <option>2</option>
+                <option>3</option>
+                <option>4</option>
+                <option>5</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>거리:</label>
+            <select v-model="distance">
+                <option>200</option>
+                <option>500</option>
+                <option>1000</option>
+                <option>2000</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <button @click="saveRestaurant">저장</button>
+        </div>
+    </div>
+    <p id="feedback">{{ message }}</p>
+</div>
+<!-- Script reference -->
+
+<!-- 1. Libraries -->
+<script src="https://cdn.jsdelivr.net/npm/vue@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+<!-- 2. JavaScripts files -->
+<script src="js/apiClient.js"></script>
+<script src="js/main.js"></script>
+
+</body>
+</html>
